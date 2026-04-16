@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RGB Wordle</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <p class="eyebrow">Daily-ish Puzzle</p>
+        <h1>RGB Wordle</h1>
+        <p class="subtitle">
+          Guess the hidden five-letter word in six tries. Tiles glow with RGB
+          clues instead of green and yellow.
+        </p>
+      </section>
+
+      <section class="panel rules">
+        <h2>How the colors work</h2>
+        <p>
+          Each guessed letter is matched Wordle-style against the answer. If it
+          belongs in the answer, the tile gets a directional clue:
+        </p>
+        <ul>
+          <li>More <strong>red</strong>: the nearest matching letter is left.</li>
+          <li>More <strong>green</strong>: the nearest matching letter is right.</li>
+          <li>
+            <strong>Blue</strong> tracks position. <code>255</code> means the
+            matching letter is in the same slot; farther away pushes blue toward
+            <code>0</code>.
+          </li>
+          <li>
+            A present letter starts at <code>128</code> in its red or green
+            channel and scales with distance. Missing letters stay dark.
+          </li>
+        </ul>
+      </section>
+
+      <section class="game-shell">
+        <div class="hud">
+          <div>
+            <p class="label">Puzzle</p>
+            <p id="status" class="status">Enter a five-letter word.</p>
+          </div>
+          <button id="new-game" class="button" type="button">New word</button>
+        </div>
+
+        <div id="board" class="board" aria-label="Guess board"></div>
+
+        <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
